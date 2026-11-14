@@ -17,7 +17,7 @@ MonoBehaviour:
   m_controllerClasses: VG_EC_UnityXR
   m_control: -1
   m_fingerControlType: 3
-  m_offsetPosition: {x: -0.046, y: -0.1, z: -0.03}
+  m_offsetPosition: {x: 0, y: -0.1, z: -0.03}
   m_offsetRotation: {x: 23.7, y: 91.63, z: 92.7}
   m_originName: XRRig
   m_originScale: {x: 1, y: 1, z: 1}

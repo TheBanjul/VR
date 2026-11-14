@@ -1,0 +1,13 @@
+0 hidden joints: ()
+
+Object hierarchy:
+
+LIMB [vg_world|2147483647] has no parent and 1 child
+ Joint: [vg_world|2147483647] FIXED, pivot [0, 0, 0]
+
+	LIMB [scene|75576] has parent [vg_world|2147483647]-FIXED and 1 child
+	 Joint: [scene|75576] FIXED, pivot [0, 0, 0]
+
+		LIMB [sphere|75600] has parent [scene|75576]-FIXED [vg_world|2147483647]-FIXED and 0 children
+		 Joint: [sphere|75600] FLOATING, pivot [0, 0, 0]
+

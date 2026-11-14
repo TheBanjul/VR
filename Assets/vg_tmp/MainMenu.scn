@@ -1,0 +1,135 @@
+units_in_meters: 1
+sensor_setup {
+  wrist_pos_sensor: ExternalController
+  wrist_rot_sensor: ExternalController
+  finger_pose_sensor: ExternalController
+  finger_control_type: BY_ANIMATION
+  sensor_origin_position {
+    x: 80.5290222
+    y: 26.4999981
+    z: 141.929047
+  }
+  sensor_origin_rotation {
+    w: 1
+  }
+}
+control_setup {
+  gesture_duration: 0.1
+  form_push_gesture: true
+  mode_interpolation_duration {
+    grasp: 0.05
+    hold: 0.1
+    release: 0.1
+    empty: 0.1
+  }
+  grasp_selection_pos_thresh: 1
+  grasp_selection_rot_thresh: 0.5
+  grasp_selection_pos_weight: 0.5
+  grasp_selection_rot_weight: 0.5
+  push_angle_thresh: 2.61799383
+}
+avatar {
+  scale: 1
+  instance_id: -10166
+  avatar_hash: 1269503502
+  hand_hash: 1949468064
+  hand_hash: 3674342058
+}
+object {
+  joint {
+    id: 2147483647
+    name: "vg_world"
+    joint_type: fixed
+    position {
+    }
+    rotation {
+      w: 1
+    }
+  }
+}
+object {
+  joint {
+    id: 75576
+    name: "scene"
+    parent_id: 2147483647
+    joint_type: fixed
+    motion_type: 108
+    axis {
+      x: -0
+      y: 1
+    }
+    joint_center {
+    }
+    position {
+      x: 243.343
+      z: 1570.40198
+    }
+    rotation {
+      w: 1
+    }
+    push_axis {
+      x: -0
+      y: 1
+    }
+    grasp_constraint_axis {
+      x: -0
+      y: 1
+    }
+  }
+  selection_weight: 1
+  affordance: ONLY_GRASPABLE
+  synthesis_method: DYNAMIC_GRASP
+}
+object {
+  joint {
+    id: 75600
+    name: "sphere"
+    hash: 2134386806
+    parent_id: 75576
+    joint_type: floating
+    motion_type: 108
+    axis {
+      x: -0
+      y: 1
+    }
+    joint_center {
+    }
+    position {
+      x: 120.024
+      y: 69.2
+      z: 289.500061
+    }
+    rotation {
+      w: 1
+    }
+    push_axis {
+      x: -0
+      y: 1
+    }
+    grasp_constraint_axis {
+      x: -0
+      y: 1
+    }
+  }
+  selection_weight: 1
+  interactable: true
+  affordance: ONLY_GRASPABLE
+  interaction_type: STICKY_HAND
+  synthesis_method: DYNAMIC_GRASP
+  root_shape {
+    position {
+    }
+    rotation {
+      x: -0.510970473
+      y: -0.488783389
+      z: -0.488783389
+      w: 0.510970473
+    }
+    dimension {
+      x: 19.9803104
+      y: 19.9803123
+      z: 20.0000038
+    }
+  }
+  physical: true
+}

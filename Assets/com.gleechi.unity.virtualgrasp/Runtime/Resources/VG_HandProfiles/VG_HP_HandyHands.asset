@@ -19,7 +19,7 @@ MonoBehaviour:
     m_fingerRotation: {x: 0, y: 0, z: 270}
     m_thumbRotation: {x: 0, y: 0, z: 0}
   m_rightHandMapping:
-    m_wristRotation: {x: 0, y: 270, z: 90}
-    m_fingerRotation: {x: 0, y: 0, z: 90}
+    m_wristRotation: {x: 46.3, y: 371.02, z: 66.8}
+    m_fingerRotation: {x: 45.1, y: 3, z: 38.62}
     m_thumbRotation: {x: 0, y: 0, z: 0}
   m_handBoneIndices: 
