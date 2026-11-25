@@ -111,3 +111,6 @@ InitTestScene*.unity*
 # stuff
 /*_BurstDebugInformation_DoNotShip/
 /*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Local Copilot diagnostic bundles
+copilot-debug-logs-*.tgz
