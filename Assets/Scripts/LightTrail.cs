@@ -1,0 +1,91 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class LightTrail : MonoBehaviour
+{
+    // wand variables
+    [SerializeField] private GameObject LightObject;
+    [SerializeField] private Transform wandTip;
+    [SerializeField, Min(0.001f)] private float spacing = 0.04f;
+    //record positions
+    private List<Vector3> recordedPositions = new List<Vector3>();
+    private bool isRecording;
+
+    private bool drawing;
+    private Vector3 lastPosition;
+
+    public void Drawing() // make sure everything set
+    {
+        if (LightObject == null || wandTip == null)
+        {
+            Debug.LogError("Assigns Variables for wand", this);
+            return;
+        }
+        drawing = true;
+        CreateLight(wandTip.position);
+    }
+
+    private void CreateLight(Vector3 position) //get pos and create copy of object
+    {
+        lastPosition = position;
+        Instantiate(LightObject, lastPosition, Quaternion.identity);
+
+        if (isRecording)
+        {
+            recordedPositions.Add(position);
+        }
+    }
+
+    private void Update()
+    {
+        if (!drawing)
+            return;
+
+        if (!(spacing > 0f) || float.IsInfinity(spacing)) //uses a real distance
+        {
+            StopDrawing();
+            return;
+        }
+        // distance check for wand tip and light to calculate next light position
+        Vector3 tipPosition = wandTip.position; 
+        while (Vector3.Distance(lastPosition, tipPosition) >= spacing)
+        {
+            Vector3 nextPosition = Vector3.MoveTowards(lastPosition, tipPosition, spacing);
+            // compare check to stop looping
+            if (nextPosition.x == lastPosition.x && nextPosition.y == lastPosition.y && nextPosition.z == lastPosition.z)
+            {
+                StopDrawing();
+                return;
+            }
+
+            CreateLight(nextPosition);
+        }
+    }
+
+    public void StopDrawing() // stop drawing 
+    {
+        drawing = false;
+    }
+
+    private void OnDisable()
+    {
+        StopDrawing();
+    }
+
+    public void StartRecording() // intialize list and record
+    {
+        recordedPositions.Clear();
+        isRecording = true;
+    }
+
+    public void StopRecording() // stop recording
+    {
+        isRecording = false;
+        // print the recorded positions
+        Debug.Log(recordedPositions.Count);
+        for (int i = 0; i < recordedPositions.Count; i++)
+        {
+            Debug.Log(recordedPositions[i]);
+        }
+    }
+}
