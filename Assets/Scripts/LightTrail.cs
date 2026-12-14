@@ -10,6 +10,8 @@ public class LightTrail : MonoBehaviour
     //record positions
     private List<Vector3> recordedPositions = new List<Vector3>();
     private bool isRecording;
+    //makes list public
+    public IReadOnlyList<Vector3> RecordedPositions => recordedPositions;
 
     private bool drawing;
     private Vector3 lastPosition;
