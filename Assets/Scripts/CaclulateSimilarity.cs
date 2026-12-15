@@ -7,13 +7,16 @@ public class CaclulateSimilarity : MonoBehaviour
     private const int MinimumPointCount = 4;
     private const float SamplingAllowance = 0.025f;
     private bool compare;
+    public float SimilarityCalculated;
 
     [SerializeField] private LightTrail lightTrail;
+    [SerializeField] private Transform perfectLetters; // compare based on chosen letter
     [SerializeField] private Transform perfectShape;
     [SerializeField, Range(0.01f, 0.5f)] private float similarityTolerance = 0.20f;
 
     public void CompareOn() //lets algo run
     {
+        perfectShape = perfectLetters.GetChild(ChangeScene.selectedLetter); // get the perfect letter
         compare = true;
     }
 
@@ -61,6 +64,7 @@ public class CaclulateSimilarity : MonoBehaviour
         //output
         float similarity = drawingMatch * referenceMatch * 100f;
         Debug.Log("Shape similarity: " + similarity.ToString("F1") + "%");
+        SimilarityCalculated = similarity;
     }
 
     //normalization requires list of points, and outputed version of those points.
