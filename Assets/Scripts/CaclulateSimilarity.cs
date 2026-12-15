@@ -5,12 +5,12 @@ public class CaclulateSimilarity : MonoBehaviour
 {
     // variables and connections
     private const int MinimumPointCount = 4;
-    private const float SamplingAllowance = 0.01f;
+    private const float SamplingAllowance = 0.025f;
     private bool compare;
 
     [SerializeField] private LightTrail lightTrail;
     [SerializeField] private Transform perfectShape;
-    [SerializeField, Range(0.01f, 0.5f)] private float similarityTolerance = 0.15f;
+    [SerializeField, Range(0.01f, 0.5f)] private float similarityTolerance = 0.20f;
 
     public void CompareOn() //lets algo run
     {
@@ -84,13 +84,16 @@ public class CaclulateSimilarity : MonoBehaviour
 
         //finds vector rectangle size to find centre
         Vector3 size = max - min;
-        float scale = Mathf.Max(size.x, size.y, size.z);
+        float scale = Mathf.Max(size.x, size.y); //removed Z axis to ignore depth as it can mess with calculations
 
         Vector3 center = min + size * 0.5f;
         normalized = new Vector3[points.Count];
+
         for (int i = 0; i < points.Count; i++)
         {
-            normalized[i] = (points[i] - center) / scale; //scale used to scale both arrays so that they can be compared properly
+            Vector3 flatPoint = points[i] - center; // take calcs without z
+            flatPoint.z = 0f;
+            normalized[i] = flatPoint / scale; //scale used to scale both arrays so that they can be compared properly
         }
         //array normalized
         return true;
@@ -98,7 +101,7 @@ public class CaclulateSimilarity : MonoBehaviour
 
     private float CalculateMatch(IReadOnlyList<Vector3> source, IReadOnlyList<Vector3> target)
     {
-        //simple calculation based on point distances
+        //calculation to find closest points between source and target lists.
         float total = 0f;
         for (int i = 0; i < source.Count; i++)
         {

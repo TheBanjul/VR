@@ -64076,7 +64076,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CaclulateSimilarity
   lightTrail: {fileID: 575044535}
-  perfectShape: {fileID: 1789827194}
+  perfectShape: {fileID: 467367327}
   similarityTolerance: 0.15
 --- !u!1001 &1826024165
 PrefabInstance:
