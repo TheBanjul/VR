@@ -61,10 +61,11 @@ public class CaclulateSimilarity : MonoBehaviour
         float drawingMatch = CalculateMatch(normalizedRecording, normalizedReference);
         float referenceMatch = CalculateMatch(normalizedReference, normalizedRecording);
 
-        //output
+        //OUTPUT ------------------------------------------------------------
         float similarity = drawingMatch * referenceMatch * 100f;
         Debug.Log("Shape similarity: " + similarity.ToString("F1") + "%");
         SimilarityCalculated = similarity;
+        PlayerData.SaveScore(ChangeScene.selectedLetter, similarity);
     }
 
     //normalization requires list of points, and outputed version of those points.

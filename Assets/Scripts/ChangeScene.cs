@@ -18,4 +18,10 @@ public class ChangeScene : MonoBehaviour
         selectedLetter = letterIndex;
         SceneManager.LoadScene("Levels");
     }
+    // quit game
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+
 }

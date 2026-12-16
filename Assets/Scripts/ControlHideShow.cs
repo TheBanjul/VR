@@ -4,6 +4,7 @@ public class ControlHideShow : MonoBehaviour
 {
     [SerializeField] private GameObject objectToHide;
     [SerializeField] private GameObject objectToShow;
+    [SerializeField] private GameObject Switch;
 
     public void Hide()
     {
@@ -15,5 +16,16 @@ public class ControlHideShow : MonoBehaviour
     {
         objectToShow.SetActive(false);
         objectToHide.SetActive(true);
+    }
+    public void SwitchOnOff()
+    {
+        if (Switch.activeSelf)
+        {
+            Switch.SetActive(false);
+        }
+        else
+        {
+            Switch.SetActive(true);
+        }
     }
 }

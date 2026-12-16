@@ -9,6 +9,7 @@ public class LightTrail : MonoBehaviour
     [SerializeField, Min(0.001f)] private float spacing = 0.04f;
     //record positions
     private List<Vector3> recordedPositions = new List<Vector3>();
+    private List<GameObject> drawnLights = new List<GameObject>(); // also record object
     private bool isRecording;
     //makes list public
     public IReadOnlyList<Vector3> RecordedPositions => recordedPositions;
@@ -30,7 +31,8 @@ public class LightTrail : MonoBehaviour
     private void CreateLight(Vector3 position) //get pos and create copy of object
     {
         lastPosition = position;
-        Instantiate(LightObject, lastPosition, Quaternion.identity);
+        GameObject light = Instantiate(LightObject, lastPosition, Quaternion.identity);
+        drawnLights.Add(light); //saves into list because its now a variable
 
         if (isRecording)
         {
@@ -42,12 +44,6 @@ public class LightTrail : MonoBehaviour
     {
         if (!drawing)
             return;
-
-        if (!(spacing > 0f) || float.IsInfinity(spacing)) //uses a real distance
-        {
-            StopDrawing();
-            return;
-        }
         // distance check for wand tip and light to calculate next light position
         Vector3 tipPosition = wandTip.position; 
         while (Vector3.Distance(lastPosition, tipPosition) >= spacing)
@@ -89,5 +85,16 @@ public class LightTrail : MonoBehaviour
         {
             Debug.Log(recordedPositions[i]);
         }
+    }
+
+    public void DeleteLights() //delete the lights
+    {
+        StopDrawing();
+
+        for (int i = 0; i < drawnLights.Count; i++)
+        {
+            Destroy(drawnLights[i]);
+        }
+        drawnLights.Clear();
     }
 }
